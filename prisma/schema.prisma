@@ -9,10 +9,26 @@ datasource db {
   provider = "postgresql"
 }
 
+// ============================================================
+// ENUMS
+// ============================================================
+
 enum UserRole {
   USER
   ADMIN
 }
+
+enum TripStatus {
+  DRAFT
+  PLANNING
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+// ============================================================
+// USER
+// ============================================================
 
 model User {
   id                    String               @id @default(cuid())
@@ -29,6 +45,7 @@ model User {
   createdAt             DateTime             @default(now())
   updatedAt             DateTime             @updatedAt
   passwordResetTokens   PasswordResetToken[]
+  trips                 Trip[]
 
   @@index([email])
 }
@@ -44,4 +61,75 @@ model PasswordResetToken {
 
   @@index([userId])
   @@index([tokenHash])
+}
+
+// ============================================================
+// CITY
+// ============================================================
+
+model City {
+  id          String     @id @default(cuid())
+  name        String
+  country     String
+  countryCode String     @db.VarChar(2)
+  region      String?
+  latitude    Float?
+  longitude   Float?
+  imageUrl    String?
+  description String?
+  timezone    String?
+  popular     Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  tripStops   TripStop[]
+
+  @@unique([name, countryCode])
+  @@index([name])
+  @@index([popular])
+}
+
+// ============================================================
+// TRIP
+// ============================================================
+
+model Trip {
+  id          String     @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  coverImage  String?
+  startDate   DateTime   @db.Date
+  endDate     DateTime   @db.Date
+  budgetCents Int?
+  currency    String     @default("USD") @db.VarChar(3)
+  status      TripStatus @default(DRAFT)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stops       TripStop[]
+
+  @@index([userId])
+  @@index([userId, status])
+  @@index([startDate])
+}
+
+// ============================================================
+// TRIP STOP
+// ============================================================
+
+model TripStop {
+  id            String   @id @default(cuid())
+  tripId        String
+  cityId        String
+  arrivalDate   DateTime @db.Date
+  departureDate DateTime @db.Date
+  order         Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  trip          Trip     @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  city          City     @relation(fields: [cityId], references: [id], onDelete: Restrict)
+
+  @@unique([tripId, order])
+  @@index([tripId])
+  @@index([cityId])
 }

@@ -500,3 +500,18 @@ a:focus-visible {
   0% { background-position: -1000px 0; }
   100% { background-position: 1000px 0; }
 }
+
+/* Dashboard & App Layout */
+.gt-btn-secondary { background: var(--gt-slate-100); color: var(--gt-navy-900); border: 1.5px solid var(--gt-slate-200); }
+.gt-btn-secondary:hover:not(:disabled) { background: var(--gt-slate-200); }
+.gt-btn-danger { background: #dc2626; color: #ffffff; box-shadow: 0 2px 8px rgba(220,38,38,0.3); }
+.gt-btn-danger:hover:not(:disabled) { background: #b91c1c; }
+.gt-select { /* same as gt-input */ width: 100%; padding: 11px 14px; background: var(--input-bg); border: 1.5px solid var(--input-border); border-radius: var(--input-radius); font-family: var(--font-sans); font-size: 0.9375rem; color: var(--input-text); outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; appearance: none; cursor: pointer; }
+.gt-select:focus { border-color: var(--input-border-focus); background: #ffffff; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12); }
+
+/* Toast animations */
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+
+/* Skeleton shimmer */
+.gt-skeleton { background: linear-gradient(90deg, var(--gt-slate-200) 25%, var(--gt-slate-100) 50%, var(--gt-slate-200) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }

@@ -80,3 +80,36 @@ async function uploadLocal(file: File, filename: string): Promise<UploadResult> 
     filename,
   }
 }
+
+async function uploadLocalTrips(file: File, filename: string): Promise<UploadResult> {
+  const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'trips')
+  await fs.mkdir(uploadDir, { recursive: true })
+
+  const bytes = await file.arrayBuffer()
+  const buffer = Buffer.from(bytes)
+  const filePath = path.join(uploadDir, filename)
+
+  await fs.writeFile(filePath, buffer)
+
+  return {
+    url: `/uploads/trips/${filename}`,
+    filename,
+  }
+}
+
+export function validateTripCoverImage(file: File): UploadValidationResult {
+  return validateProfileImage(file)
+}
+
+export async function uploadTripCoverImage(file: File): Promise<UploadResult> {
+  const mode = process.env.STORAGE_MODE ?? 'local'
+  const ext = path.extname(file.name).toLowerCase()
+  const safeExt = ALLOWED_EXTENSIONS.includes(ext) ? ext : '.jpg'
+  const safeFilename = `${uuidv4()}${safeExt}`
+
+  if (mode === 'local') {
+    return uploadLocalTrips(file, safeFilename)
+  }
+
+  return uploadLocalTrips(file, safeFilename)
+}
