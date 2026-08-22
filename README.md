@@ -145,14 +145,7 @@ npm run dev
 
 Visit: [http://localhost:3000](http://localhost:3000)
 
-### Default Credentials
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@globetrotter.dev | Admin@123 |
-| Demo User | demo@globetrotter.dev | Demo@123 |
-
----
 
 ## Environment Variables
 
@@ -198,26 +191,3 @@ npm run start
 ```
 
 ---
-
-## UI Reference
-
-The application UI is based on the Excalidraw mockup at: https://link.excalidraw.com/l/65VNwvy7c4X/6CzbTgEeSr1
-
-Key layout decisions:
-- Top navigation bar with user avatar and actions
-- Dashboard with stat cards, upcoming trips, and popular cities grid
-- Trip cards with cover image, date range, destination count, budget
-- Side-by-side builder with stop list (drag-and-drop) and activity form
-- Budget page with overview cards and expense log table
-- Full-width calendar/timeline view grouped by date
-
----
-
-## Troubleshooting
-
-| Problem | Solution |
-|---|---|
-| `DATABASE_URL is not set` | Set DATABASE_URL in your .env.local file |
-| Prisma adapter error | Run `npx prisma generate` then restart dev server |
-| Auth errors | Ensure AUTH_SECRET is set and NEXTAUTH_URL matches your port |
-| Seed fails | Ensure DATABASE_URL points to a running PostgreSQL instance |
