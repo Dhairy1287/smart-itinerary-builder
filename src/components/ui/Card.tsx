@@ -4,15 +4,13 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   hoverable?: boolean
   padding?: 'none' | 'sm' | 'md' | 'lg'
 }
-
 export function Card({ children, className = '', hoverable, padding = 'md', style, ...props }: CardProps) {
   const paddingStyles = {
     none: '0',
     sm: '12px',
     md: '20px',
     lg: '32px'
-  }
-  
+  } 
   return (
     <div 
       className={className}

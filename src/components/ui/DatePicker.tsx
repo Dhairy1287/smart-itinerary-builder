@@ -1,5 +1,4 @@
 'use client'
-
 import React, { forwardRef } from 'react'
 import { AlertCircle, Calendar } from 'lucide-react'
 
@@ -7,7 +6,6 @@ export interface DatePickerProps extends React.InputHTMLAttributes<HTMLInputElem
   label: string
   error?: string
 }
-
 export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
   ({ label, error, id, required, className, ...props }, ref) => {
     const fieldId = id ?? label.toLowerCase().replace(/\s+/g, '-')
