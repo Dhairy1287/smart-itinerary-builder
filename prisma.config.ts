@@ -12,13 +12,4 @@ export default defineConfig({
   datasource: {
     url: connectionString,
   },
-  migrate: {
-    async adapter() {
-      if (!connectionString) {
-        throw new Error('DATABASE_URL or DIRECT_URL environment variable is required')
-      }
-      const pool = new pg.Pool({ connectionString })
-      return new PrismaPg(pool)
-    },
-  },
 })

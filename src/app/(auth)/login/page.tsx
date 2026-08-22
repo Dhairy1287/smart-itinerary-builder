@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   description: 'Sign in to your GlobeTrotter account and start exploring the world.',
 }
 
-export default function LoginPage() {
+import { Suspense } from 'react'
+
+export const dynamic = 'force-dynamic'
+
+export default async function LoginPage() {
   return <LoginForm />
 }

@@ -100,7 +100,7 @@ export function CreateTripForm({ user }: CreateTripFormProps) {
       if (result.success) {
         setSuccessMessage('Trip created! Redirecting to builder...')
         setTimeout(() => {
-          router.push(`/trips/${result.data.id}/builder`)
+          if (result.data) router.push(`/trips/${result.data.id}/builder`)
         }, 800)
       } else {
         setServerError(result.error?.message ?? 'Failed to create trip.')

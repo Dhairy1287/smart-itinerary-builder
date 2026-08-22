@@ -200,7 +200,7 @@ export function BuilderClient({ user, trip }: BuilderClientProps) {
           departureDate
         })
         if (res.success) {
-          setStops(prev => prev.map(s => s.id === editingStop.id ? res.data : s))
+          setStops(prev => prev.map(s => s.id === editingStop.id ? (res as any).data : s))
           setIsFormOpen(false)
         } else {
           setFormError(res.error?.message || 'Failed to update stop')
@@ -214,7 +214,7 @@ export function BuilderClient({ user, trip }: BuilderClientProps) {
           departureDate
         })
         if (res.success) {
-          setStops(prev => [...prev, res.data])
+          setStops(prev => [...prev, (res as any).data])
           setIsFormOpen(false)
         } else {
           setFormError(res.error?.message || 'Failed to add stop')

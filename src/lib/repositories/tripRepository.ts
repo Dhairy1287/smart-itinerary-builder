@@ -76,7 +76,7 @@ export async function listUserTrips(options: TripListOptions): Promise<TripListR
     ...(status ? { status } : {}),
   }
 
-  const [trips, total] = await prisma.$transaction([
+  const [trips, total] = await Promise.all([
     prisma.trip.findMany({
       where,
       include: { _count: { select: { stops: true } } },
@@ -135,7 +135,7 @@ export async function getTripById(tripId: string): Promise<Trip | null> {
  */
 export async function getUserTripStats(userId: string) {
   const now = new Date()
-  const [total, upcoming, recent] = await prisma.$transaction([
+  const [total, upcoming, recent] = await Promise.all([
     prisma.trip.count({ where: { userId } }),
     prisma.trip.findMany({
       where: { userId, startDate: { gte: now } },

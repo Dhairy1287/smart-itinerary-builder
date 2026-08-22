@@ -10,9 +10,14 @@ function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL
 
   if (!connectionString) {
-    // Allow the app to load without a DB (for build-time, tests, etc.)
+    // Prisma 7 requires an adapter. Return a proxy that throws on use.
     console.warn('[Prisma] DATABASE_URL is not set. Database operations will fail.')
-    return new PrismaClient()
+    return new Proxy({}, {
+      get(target, prop) {
+        if (prop === '$on' || prop === '$connect' || prop === '$disconnect') return () => Promise.resolve()
+        return () => { throw new Error('DATABASE_URL is not set') }
+      }
+    }) as unknown as PrismaClient
   }
 
   const pool = new pg.Pool({ connectionString })

@@ -26,7 +26,7 @@ describe('Trip Workflow', () => {
     
     const createRes = await createTripAction(formData)
     expect(createRes.success).toBe(true)
-    const tripId = createRes.success ? createRes.data.id : ''
+    const tripId = (createRes.success && createRes.data) ? createRes.data.id : ''
     
     // 2. Add Stops
     const stop1Res = await addStopAction({ tripId, cityId: 'c1', arrivalDate: '2026-05-01', departureDate: '2026-05-05' })

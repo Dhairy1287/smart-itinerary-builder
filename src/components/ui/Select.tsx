@@ -12,10 +12,11 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
   label: string
   error?: string
   options: SelectOption[]
+  placeholder?: string
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, error, options, id, required, className, ...props }, ref) => {
+  ({ label, error, options, id, required, className, placeholder, ...props }, ref) => {
     const fieldId = id ?? label.toLowerCase().replace(/\s+/g, '-')
 
     return (
