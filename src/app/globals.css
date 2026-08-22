@@ -1,26 +1,502 @@
 @import "tailwindcss";
 
+/* ============================================================
+   GLOBETROTTER DESIGN TOKENS
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --gt-navy-950: #030712;
+  --gt-navy-900: #0f172a;
+  --gt-navy-800: #1e293b;
+  --gt-navy-700: #1e3a5f;
+  --gt-navy-600: #2563eb;
+
+  --gt-indigo-600: #4f46e5;
+  --gt-indigo-500: #6366f1;
+  --gt-indigo-400: #818cf8;
+
+  --gt-emerald-500: #10b981;
+  --gt-emerald-400: #34d399;
+
+  --gt-amber-500: #f59e0b;
+  --gt-amber-400: #fbbf24;
+
+  --gt-red-500: #ef4444;
+  --gt-red-100: #fee2e2;
+
+  --gt-slate-50:  #f8fafc;
+  --gt-slate-100: #f1f5f9;
+  --gt-slate-200: #e2e8f0;
+  --gt-slate-300: #cbd5e1;
+  --gt-slate-400: #94a3b8;
+  --gt-slate-500: #64748b;
+  --gt-slate-600: #475569;
+  --gt-slate-700: #334155;
+  --gt-slate-800: #1e293b;
+
+  /* Auth Layout */
+  --auth-panel-bg: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0f2044 100%);
+  --auth-form-bg: #ffffff;
+
+  /* Form */
+  --input-border: #e2e8f0;
+  --input-border-focus: #6366f1;
+  --input-bg: #f8fafc;
+  --input-text: #0f172a;
+  --input-placeholder: #94a3b8;
+  --input-radius: 10px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 20px 60px rgb(0 0 0 / 0.12);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--gt-slate-50);
+  color: var(--gt-navy-900);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   AUTH LAYOUT STYLES
+   ============================================================ */
+.auth-root {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Left decorative panel */
+.auth-panel {
+  flex: 0 0 45%;
+  background: var(--auth-panel-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Right form panel */
+.auth-form-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  background: #ffffff;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+/* Form card */
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ============================================================
+   DECORATIVE WORLD MAP / GLOBE ELEMENTS
+   ============================================================ */
+.auth-panel-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.auth-panel-orb-1 {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -200px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.auth-panel-orb-2 {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(16,185,129,0.2) 0%, transparent 70%);
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+.auth-panel-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.02); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.1); opacity: 0.2; }
+  100% { transform: scale(1); opacity: 0.4; }
+}
+
+/* ============================================================
+   FORM COMPONENTS
+   ============================================================ */
+.gt-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gt-slate-700);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.gt-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--input-radius);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--input-text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.gt-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.gt-input:focus {
+  border-color: var(--input-border-focus);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.gt-input.error {
+  border-color: var(--gt-red-500);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.gt-input-wrapper {
+  position: relative;
+}
+
+.gt-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gt-slate-400);
+  pointer-events: none;
+}
+
+.gt-input.has-icon {
+  padding-left: 42px;
+}
+
+.gt-input-suffix {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--input-radius);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: -0.01em;
+}
+
+.gt-btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.gt-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+  transform: translateY(-1px);
+}
+
+.gt-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gt-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.gt-btn-ghost {
+  background: transparent;
+  color: var(--gt-indigo-500);
+  border: 1.5px solid var(--gt-slate-200);
+}
+
+.gt-btn-ghost:hover:not(:disabled) {
+  background: var(--gt-slate-50);
+  border-color: var(--gt-indigo-400);
+}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+.gt-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.gt-alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.gt-alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.gt-alert-info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.gt-field-error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-size: 0.8125rem;
+  color: var(--gt-red-500);
+  font-weight: 400;
+}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.gt-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--gt-slate-400);
+  font-size: 0.8125rem;
+}
+
+.gt-divider::before,
+.gt-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gt-slate-200);
+}
+
+/* ============================================================
+   SPINNER
+   ============================================================ */
+.gt-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   AVATAR UPLOAD
+   ============================================================ */
+.avatar-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border: 2px dashed var(--gt-slate-200);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--gt-slate-50);
+}
+
+.avatar-upload-area:hover {
+  border-color: var(--gt-indigo-400);
+  background: #f5f3ff;
+}
+
+.avatar-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gt-slate-200);
+}
+
+.avatar-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .auth-panel {
+    flex: 0 0 40%;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-root {
+    flex-direction: column;
+  }
+
+  .auth-panel {
+    flex: none;
+    min-height: 220px;
+    padding: 32px 24px;
+  }
+
+  .auth-panel-orb-1 {
+    width: 300px;
+    height: 300px;
+    top: -80px;
+    right: -80px;
+  }
+
+  .auth-panel-orb-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -60px;
+    left: -60px;
+  }
+
+  .auth-form-panel {
+    padding: 32px 24px 48px;
+    min-height: unset;
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-panel {
+    min-height: 180px;
+    padding: 24px 16px;
+  }
+
+  .auth-form-panel {
+    padding: 24px 16px 40px;
+  }
+
+  .gt-btn {
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+
+  .gt-input {
+    padding: 13px 14px;
+    font-size: 1rem;
+  }
+}
+
+/* ============================================================
+   FOCUS VISIBLE (Accessibility)
+   ============================================================ */
+.gt-input:focus-visible,
+.gt-btn:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gt-indigo-500);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   SMOOTH ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
 }
